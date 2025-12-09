@@ -1,0 +1,13 @@
+provisionDataStore:
+  cassandra: false
+  elasticsearch: false
+  kafka: false
+query:
+  service:
+    type: ClusterIP
+collector:
+  service:
+    type: ClusterIP
+storage:
+  type: memory
+

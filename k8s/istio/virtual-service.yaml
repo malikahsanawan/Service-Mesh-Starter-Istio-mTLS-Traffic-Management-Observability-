@@ -1,0 +1,23 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: hello-echo
+spec:
+  hosts:
+    - "*"
+  gateways:
+    - mesh-demo-gateway
+  http:
+    - name: hello-route
+      match:
+        - uri:
+            prefix: /hello
+      rewrite:
+        uri: /
+      route:
+        - destination:
+            host: hello-echo
+            subset: v1
+            port:
+              number: 80
+
